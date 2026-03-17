@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Surprise 💚</title>
+
+<style>
+body {
+margin: 0;
+padding: 0;
+font-family: 'Arial', sans-serif;
+background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+overflow: hidden;
+text-align: center;
+color: white;
+}
+
+h1 {
+margin-top: 100px;
+font-size: 28px;
+}
+
+button {
+padding: 12px 25px;
+font-size: 18px;
+margin: 15px;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+#startBtn {
+background: #00c9a7;
+color: white;
+}
+
+#yesBtn {
+background: #00ff94;
+}
+
+#noBtn {
+background: #ff4d6d;
+position: absolute;
+}
+
+.hidden {
+display: none;
+}
+
+/* Floating hearts */
+.heart {
+position: absolute;
+color: pink;
+animation: float 6s linear infinite;
+}
+
+@keyframes float {
+0% {transform: translateY(100vh); opacity: 1;}
+100% {transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="mainText">🌙 Eid Mubarak 💚<br>I have something to ask you...</h1>
+
+<button id="startBtn" onclick="start()">Click here 💌</button>
+
+<div id="question" class="hidden">
+<h1>Will you go out with me this Eid? 😏💚</h1>
+<button id="yesBtn" onclick="yes()">YES 💖</button>
+<button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function start() {
+document.getElementById("startBtn").classList.add("hidden");
+document.getElementById("question").classList.remove("hidden");
+document.getElementById("music").play();
+createHearts();
+}
+
+function yes() {
+document.body.innerHTML = "<h1 style='margin-top:200px;'>YAYYY 😍💚<br>Best Eid ever!!! 🎉🌙</h1>";
+}
+
+function moveNo() {
+let btn = document.getElementById("noBtn");
+btn.style.top = Math.random() * window.innerHeight + "px";
+btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function createHearts() {
+setInterval(() => {
+let heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "💖";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+document.body.appendChild(heart);
+
+setTimeout(() => {
+heart.remove();
+}, 6000);
+}, 300);
+}
+</script>
+
+</body>
+</html>
